@@ -6,45 +6,24 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>跨年晚会整合</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: light dark;
         --bg: #eef0f7;
-        --bg-2: #e2e6f2;
         --card: #ffffff;
-        --card-2: #f4f6fc;
         --ink: #171b2e;
-        --ink-2: #4a5170;
-        --ink-3: #7a81a0;
         --line: #d8ddee;
         --gold: #b07d1e;
-        --ok-bg: #e3f4e8;
-        --ok-ink: #14663a;
-        --search-bg: #fdf0d7;
-        --search-ink: #8a5c07;
-        --shadow: 0 10px 30px rgba(23, 27, 46, 0.10);
-        --tab-bg: #ffffff;
+        --shadow: 0 10px 30px rgba(23, 27, 46, 0.14);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0a0e22;
-          --bg-2: #101736;
-          --card: #151b3d;
-          --card-2: #1a2148;
+          --bg: #070a1c;
+          --card: #141a3a;
           --ink: #f2f3fb;
-          --ink-2: #c3c8e4;
-          --ink-3: #8b92b8;
           --line: #2a3263;
           --gold: #e8b64c;
-          --ok-bg: #123626;
-          --ok-ink: #7fe0a8;
-          --search-bg: #3d2f0e;
-          --search-ink: #f2c96b;
-          --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-          --tab-bg: #151b3d;
+          --shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
         }
       }
       * { box-sizing: border-box; }
@@ -53,193 +32,60 @@
         margin: 0;
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
           "Microsoft YaHei", "Noto Sans SC", sans-serif;
-        background:
-          radial-gradient(1.5px 1.5px at 12% 6%, rgba(232, 182, 76, 0.55) 50%, transparent 51%),
-          radial-gradient(1px 1px at 84% 3%, rgba(232, 182, 76, 0.45) 50%, transparent 51%),
-          radial-gradient(1.2px 1.2px at 64% 10%, rgba(150, 170, 255, 0.5) 50%, transparent 51%),
-          radial-gradient(1px 1px at 30% 14%, rgba(150, 170, 255, 0.4) 50%, transparent 51%),
-          linear-gradient(180deg, var(--bg-2), var(--bg) 340px);
+        background: var(--bg);
         color: var(--ink);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 16px 40px; }
-
-      header { padding: 8px 2px 4px; }
-      .year-line {
-        font-family: "Noto Serif SC", "Songti SC", serif;
-        font-weight: 900;
-        font-size: clamp(30px, 7vw, 52px);
-        letter-spacing: 0.02em;
-        line-height: 1.15;
-        margin: 0;
-      }
-      .year-line .arrow { color: var(--gold); padding: 0 0.08em; }
-      .sub { margin: 10px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
-      .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-      .pill {
-        display: inline-flex; align-items: center; gap: 6px;
-        min-height: 32px; padding: 5px 12px; border-radius: 999px;
-        font-size: 13px; font-weight: 600;
-        background: var(--card); border: 1px solid var(--line); color: var(--ink-2);
-      }
-      .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 14px 14px 28px; }
 
       .tabs {
-        position: sticky; top: 0; z-index: 20;
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-        margin: 20px -16px 0; padding: 10px 16px;
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       }
       .tab {
-        appearance: none; border: 1.5px solid var(--line); background: var(--tab-bg);
+        appearance: none; border: 1.5px solid var(--line); background: var(--card);
         color: var(--ink); border-radius: 14px; cursor: pointer;
-        min-height: 56px; padding: 8px 4px 7px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-        font: inherit; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+        min-height: 52px; padding: 8px 4px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        font: inherit; font-size: 15px; font-weight: 700; line-height: 1.2;
+        transition: border-color 0.15s, background 0.15s, transform 0.1s;
       }
-      .tab:active { transform: scale(0.97); }
-      .tab .t-name { font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
-      .tab .t-time { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
       .tab .t-bar { width: 22px; height: 3px; border-radius: 2px; background: var(--ch, var(--gold)); opacity: 0.35; }
+      .tab:active { transform: scale(0.97); }
       .tab[aria-selected="true"] {
         border-color: var(--ch, var(--gold));
-        background: color-mix(in srgb, var(--ch, var(--gold)) 13%, var(--tab-bg));
+        background: color-mix(in srgb, var(--ch, var(--gold)) 14%, var(--card));
         box-shadow: var(--shadow);
       }
       .tab[aria-selected="true"] .t-bar { opacity: 1; }
-      .tab:focus-visible, .watch-btn:focus-visible, .row-btn:focus-visible,
-      .nav-btn:focus-visible, .copy-btn:focus-visible {
+      .tab:focus-visible, .src-chip:focus-visible {
         outline: 2.5px solid var(--gold); outline-offset: 2px;
       }
 
-      .panel {
-        margin-top: 14px; background: var(--card); border: 1px solid var(--line);
-        border-radius: 22px; box-shadow: var(--shadow); overflow: hidden;
+      .player-frame {
+        position: relative; width: 100%; aspect-ratio: 16 / 9;
+        margin-top: 12px;
+        background: #000; border-radius: 16px; overflow: hidden;
+        box-shadow: var(--shadow);
       }
-      .banner {
-        padding: 22px 20px 18px;
-        background:
-          radial-gradient(1.5px 1.5px at 88% 22%, rgba(255,255,255,0.8) 50%, transparent 51%),
-          radial-gradient(1px 1px at 72% 64%, rgba(255,255,255,0.6) 50%, transparent 51%),
-          radial-gradient(1.2px 1.2px at 94% 72%, rgba(255,255,255,0.55) 50%, transparent 51%),
-          linear-gradient(120deg, var(--ch-dark, #333), var(--ch, #666));
-        color: #fff;
-      }
-      .banner .ch-name { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; opacity: 0.92; }
-      .banner h2 {
-        font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 900;
-        font-size: clamp(23px, 5.6vw, 34px); line-height: 1.3; margin: 8px 0 0;
-      }
-      .banner .theme { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; opacity: 0.94; }
-      .badge {
-        display: inline-flex; align-items: center; min-height: 30px;
-        margin-top: 14px; padding: 4px 12px; border-radius: 999px;
-        font-size: 13px; font-weight: 700;
-      }
-      .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
-      .badge.search { background: var(--search-bg); color: var(--search-ink); }
+      .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-
-      .player-sec { padding: 16px 20px 4px; }
-      .src-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .src-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .src-chips:empty { display: none; }
       .src-chip {
         appearance: none; font: inherit; cursor: pointer;
         min-height: 44px; padding: 9px 14px; border-radius: 999px;
-        border: 1.5px solid var(--line); background: var(--card-2); color: var(--ink);
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
         font-size: 13.5px; font-weight: 700; line-height: 1.35; text-align: left;
       }
       .src-chip[aria-pressed="true"] {
         border-color: var(--ch, var(--gold)); color: #fff; background: var(--ch, var(--gold));
       }
-      .src-chip:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
-      .player-frame {
-        position: relative; width: 100%; aspect-ratio: 16 / 9;
-        background: #000; border-radius: 16px; overflow: hidden;
-      }
-      .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-      .play-note { margin: 12px 2px 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
-      @media (min-width: 760px) { .player-sec { padding: 20px 26px 6px; } }
-
-      .body-grid { padding: 6px 20px 20px; }
-      .meta { margin: 0; }
-      .meta > div {
-        display: grid; grid-template-columns: 76px 1fr; gap: 12px;
-        padding: 12px 0; border-bottom: 1px solid var(--line);
-      }
-      .meta dt { color: var(--ink-3); font-size: 13.5px; font-weight: 600; padding-top: 2px; }
-      .meta dd { margin: 0; font-size: 15px; line-height: 1.65; }
-      .meta dd .big-time { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
-
-      .watch { margin-top: 18px; }
-      .watch h3 { margin: 0 0 10px; font-size: 15px; }
-      .watch-btns { display: flex; flex-direction: column; gap: 10px; }
-      .watch-btn {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        min-height: 56px; padding: 12px 16px; border-radius: 16px;
-        background: var(--ch, var(--gold)); color: #fff; text-decoration: none;
-        font-size: 16px; font-weight: 700; line-height: 1.35;
-      }
-      .watch-btn.secondary {
-        background: var(--card-2); color: var(--ink); border: 1.5px solid var(--line);
-      }
-      .watch-btn .go { flex: none; font-size: 18px; opacity: 0.9; }
-      .watch-btn small { display: block; font-size: 12.5px; font-weight: 500; opacity: 0.88; margin-top: 2px; }
-      .note { margin: 12px 2px 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
-      .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-      .keyword {
-        font-size: 14px; font-weight: 600; background: var(--card-2);
-        border: 1px dashed var(--line); border-radius: 10px; padding: 9px 12px;
-      }
-      .copy-btn {
-        appearance: none; font: inherit; cursor: pointer;
-        min-height: 44px; padding: 10px 16px; border-radius: 12px;
-        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-        font-size: 14px; font-weight: 700;
-      }
-      .copy-btn.done { border-color: var(--ok-ink); color: var(--ok-ink); }
-
-      .pager { display: flex; gap: 10px; margin-top: 14px; }
-      .nav-btn {
-        flex: 1; appearance: none; font: inherit; cursor: pointer;
-        min-height: 52px; padding: 10px 14px; border-radius: 16px;
-        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-        font-size: 14.5px; font-weight: 700; line-height: 1.4;
-      }
-      .nav-btn small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); }
-      .nav-btn.next { text-align: right; }
-      .nav-btn.prev { text-align: left; }
-
-      .overview { margin-top: 30px; }
-      .overview h2 { font-size: 18px; margin: 0 0 4px; }
-      .overview .hint { margin: 0 0 12px; color: var(--ink-3); font-size: 13px; }
-      .rows { display: flex; flex-direction: column; gap: 8px; }
-      .row-btn {
-        appearance: none; font: inherit; cursor: pointer; text-align: left;
-        display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 12px;
-        min-height: 60px; padding: 10px 14px; border-radius: 16px;
-        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-      }
-      .row-btn .stripe { width: 10px; align-self: stretch; border-radius: 5px; background: var(--ch, var(--gold)); }
-      .row-btn .r-main { min-width: 0; }
-      .row-btn .r-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
-      .row-btn .r-sub { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.5; }
-      .row-btn .r-time { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
-      .row-btn .r-status { display: block; font-size: 11.5px; font-weight: 700; margin-top: 3px; text-align: right; white-space: nowrap; }
-      .row-btn .r-status.ok { color: var(--ok-ink); }
-      .row-btn .r-status.search { color: var(--search-ink); }
-      .row-btn[aria-current="true"] { border-color: var(--ch, var(--gold)); }
-
-      footer { margin-top: 30px; color: var(--ink-3); font-size: 12.5px; line-height: 1.8; }
-      footer a { color: var(--ink-2); }
 
       @media (min-width: 760px) {
-        .wrap { padding: 34px 24px 48px; }
-        .tabs { grid-template-columns: repeat(8, 1fr); margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; }
-        .body-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px 36px; padding: 10px 26px 26px; }
-        .banner { padding: 28px 26px 22px; }
-        .watch { margin-top: 12px; }
-        .rows { display: grid; grid-template-columns: 1fr 1fr; }
+        .wrap { padding: 22px 22px 36px; }
+        .tabs { grid-template-columns: repeat(8, 1fr); }
+        .tab { min-height: 56px; font-size: 15.5px; }
+        .player-frame { margin-top: 16px; border-radius: 20px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .tab { transition: none; }
@@ -248,401 +94,113 @@
   </head>
   <body>
     <div class="wrap">
-      <header>
-        <h1 class="year-line">2026<span class="arrow">→</span>2027<br />跨年晚会整合</h1>
-        <p class="sub">八台晚会放在一页，点频道直接在页内播放，不用跳出去。播放器用的是各台官方嵌入源，完整版入口在下方作辅助。</p>
-        <div class="status-row">
-          <span class="pill"><span class="dot"></span>页内直接播放 · 官方嵌入源</span>
-          <span class="pill">播出日：2026 年 12 月 31 日晚</span>
-          <span class="pill">B站源国内可播 · YouTube源需能访问YouTube</span>
-        </div>
-      </header>
-
       <nav class="tabs" id="tabs" role="tablist" aria-label="选择频道"></nav>
-
-      <main>
-        <section class="panel" id="panel" aria-live="polite"></section>
-
-        <div class="pager">
-          <button type="button" class="nav-btn prev" id="prevBtn"></button>
-          <button type="button" class="nav-btn next" id="nextBtn"></button>
-        </div>
-
-        <section class="overview">
-          <h2>八台一览</h2>
-          <p class="hint">按开播时间排；点任意一行就切到那一台。</p>
-          <div class="rows" id="rows"></div>
-        </section>
-      </main>
-
-      <footer>
-        <p>页内播放器全部来自官方账号的嵌入源（B站官方号 / YouTube官方频道），没有搬运源。标「完整版」的在页内就能看完整场；标「片段」的台，官方完整版不开放嵌入或独家在自家App，页内先播官方舞台片段，完整版走下方辅助入口。YouTube源需要能访问YouTube的网络，B站源国内可直接播。</p>
-      </footer>
+      <main id="stage"></main>
     </div>
 
     <script>
       var CHANNELS = [
-        {
-          id: "cctv", name: "央视", color: "#c8102e", dark: "#7d0a1e",
-          show: "启航2027——中央广播电视总台跨年晚会",
-          theme: "以「新年新愿」为线索，北京、张掖双城联动，72 个节目陪你辞旧迎新。",
-          time: "20:00", timeNote: "12 月 31 日 20:00 开播",
-          place: "北京主会场 + 甘肃张掖分会场",
-          platform: "CCTV-1 / CCTV-3 / CCTV-15，央视频、央视网、央视新闻、云听同步",
-          hosts: "尼格买提、马凡舒、张韬、龚韵熹（北京）；杨帆、管彤、石笑歌（张掖）",
-          guests: "周深、易烊千玺、刘诗诗、许嵩、单依纯、郁可唯、周传雄、成毅、白鹿、王鹤棣、十个勤天、筷子兄弟等",
-          status: "ok", statusText: "页内播官方片段 · 完整版在央视网",
-          links: [
-            { label: "央视网看回放 · 上集", sub: "tv.cctv.com 官方回放", url: "https://tv.cctv.com/2026/12/31/VIDEVEgu0HCex71RIN8KuiJR261231.shtml" },
-            { label: "央视网看回放 · 下集", sub: "tv.cctv.com 官方回放", url: "https://tv.cctv.com/2027/01/01/VIDEve95MUmrs0thWg3kdERw270101.shtml", secondary: true }
-          ],
-          note: "手机上也可以打开央视频 App，搜索「启航2027」看回放和单曲片段。"
-        },
-        {
-          id: "hunan", name: "湖南卫视", color: "#e86a10", dark: "#9c4405",
-          show: "2026—2027 湖南卫视芒果TV跨年演唱会",
-          theme: "主题「热浪同行 2027」，实景「跨年港」游轮舞美；湖南卫视上星 30 周年，芒果跨年时隔八年重回广州。",
-          time: "19:30", timeNote: "12 月 31 日 19:30 开播",
-          place: "广州南沙大湾区文化体育中心",
-          platform: "湖南卫视 + 芒果TV 双平台同步",
-          hosts: "何炅、汪涵、李维嘉、沈梦辰、齐思钧、靳梦佳、刘烨、李莎旻子、吴泽林、郑方一",
-          guests: "华晨宇（零点压轴）、檀健次、张靓颖、邓超、黄晓明、黄景瑜、鞠婧祎、大张伟、陶喆、谭松韵、杨超越、许嵩等",
-          status: "ok", statusText: "页内播官方舞台片段 · 完整版在芒果TV",
-          links: [
-            { label: "芒果TV专题页看回放", sub: "mgtv.com 官方专题 · 含多机位与直拍", url: "https://www.mgtv.com/z/1001724.html" }
-          ],
-          note: "专题页里有完整正片、7 大机位多视角、艺人直拍和花絮；部分内容是否需要会员，以芒果TV页面为准。"
-        },
-        {
-          id: "jiangsu", name: "江苏卫视", color: "#1f6fd6", dark: "#12457f",
-          show: "更好2027江苏卫视跨年演唱会",
-          theme: "延续「用奋斗点亮幸福」，「起飞2027」星空舞美，王俊凯开场、李宇春零点压轴。",
-          time: "19:30", timeNote: "12 月 31 日 19:30 开播",
-          place: "中国澳门 · 银河综艺馆",
-          platform: "江苏卫视、ai荔枝，腾讯视频、爱奇艺、优酷同步",
-          hosts: "李好、李响、张纯烨",
-          guests: "王俊凯、李宇春、周深、薛之谦、刘宇宁、任贤齐、周华健、莫文蔚、单依纯、张碧晨、徐明浩等",
-          status: "search", statusText: "页内播官方舞台片段",
-          links: [
-            { label: "打开 / 下载 ai荔枝 App", sub: "江苏广电官方视听平台（App Store）", url: "https://apps.apple.com/us/app/ai%E8%8D%94%E6%9E%9D-2027%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E6%BC%94%E5%94%B1%E4%BC%9A/id6738686275" }
-          ],
-          note: "没核到网页直达回放。在 ai荔枝，或腾讯视频、爱奇艺、优酷里搜索下面的节目名，就能找到回放。",
-          keyword: "更好2027江苏卫视跨年演唱会"
-        },
-        {
-          id: "zhejiang", name: "浙江卫视", color: "#0e9bb5", dark: "#076a7d",
-          show: "更好2027浙江卫视跨年演唱会",
-          theme: "衢州连续第四年承接浙江跨年，跑男家族重聚，45 个以上节目唱到零点。",
-          time: "19:30", timeNote: "12 月 31 日 19:30 开播（Z视介 15:00 抢先看）",
-          place: "衢州体育中心",
-          platform: "浙江卫视、Z视介，腾讯视频、爱奇艺、优酷同步",
-          hosts: "华少、沈涛、陈欢、贺传、罗希、池长庚、费费、杰妮",
-          guests: "白鹿、范丞丞、关晓彤、任嘉伦、张韶涵、张信哲、宋雨琦、SNH48、威神V、动力火车、王栎鑫等",
-          status: "search", statusText: "页内播官方舞台片段",
-          links: [
-            { label: "中国蓝TV 官方页面", sub: "cztv.com · 浙江广电官方视频平台", url: "https://www.cztv.com/liveTV" }
-          ],
-          note: "这是官方直播页，不是回放直达。完整回放请在 Z视介 App，或腾讯视频、爱奇艺、优酷搜索节目名；Z视介里还有舞台直拍和花絮片段。",
-          keyword: "更好2027浙江卫视跨年演唱会"
-        },
-        {
-          id: "bilibili", name: "B站", color: "#e7548c", dark: "#a12c5c",
-          show: "2026最美的夜 · bilibili跨年晚会",
-          theme: "第八届「最美的夜」，直播人气峰值 3.6 亿。童年 IP、海外金曲和传统文化同台，弹幕一起倒数。",
-          time: "19:30", timeNote: "12 月 31 日 19:30 开播",
-          place: "线上直播（哔哩哔哩）",
-          platform: "哔哩哔哩 App / 官网、云视听小电视",
-          hosts: "柏栩栩、冯禧、管泽元、颢鑫、谢楠、yoyo、于谦、余霜",
-          guests: "五月天阿信、蔡琴、陶喆、周深、Imagine Dragons、Kelly Clarkson、Jason Mraz、洛天依、筷子兄弟、铠甲勇士等",
-          status: "ok", statusText: "页内播完整三篇章",
-          links: [
-            { label: "B站晚会页看回放", sub: "bilibili.com 官方晚会页 · 含单品舞台", url: "https://www.bilibili.com/bangumi/media/md482793861" }
-          ],
-          note: "晚会页里有整场回放和各节目单品，开着弹幕看更有跨年味。"
-        },
-        {
-          id: "dongfang", name: "东方卫视", color: "#7a3fd1", dark: "#4c2391",
-          show: "梦圆东方·2027东方卫视跨年盛典",
-          theme: "主题「奔赴City，让更好发生」，上海主舞台 + 莫斯科外景双城联动，全程 4K 直播。",
-          time: "19:30", timeNote: "12 月 31 日 19:30 开播",
-          place: "上海梅赛德斯-奔驰文化中心",
-          platform: "东方卫视（4K 超高清）、看看新闻Knews，优酷等平台同步",
-          hosts: "林海、陈辰、何卿、司雯嘉、冯琳、张家驹、阿丽娜",
-          guests: "肖战、杨紫、白敬亭、龚俊、陈伟霆、于适、田曦薇、金晨、刘宪华、吴克群、陈慧娴、古巨基、LABUBU 等",
-          status: "ok", statusText: "页内播官方完整版",
-          links: [
-            { label: "东方卫视官方完整版", sub: "SMG 官方 YouTube · 完整版舞台", url: "https://www.youtube.com/watch?v=HmAhrcSe6Js" },
-            { label: "看看新闻 Knews", sub: "live.kankanews.com · 上海广电官方", url: "https://live.kankanews.com/", secondary: true }
-          ],
-          note: "国内网络看不了 YouTube 的话，在优酷搜索「东方卫视跨年盛典」也有同步回看。",
-          keyword: "东方卫视跨年盛典"
-        },
-        {
-          id: "beijing", name: "北京卫视", color: "#c93a2e", dark: "#85221a",
-          show: "踏上新征程——2027北京卫视跨年超创之夜",
-          theme: "不做传统演唱会，把整座北京城当舞台：「一曲一场景、一秀一世界观」，零点钟鼓齐鸣。",
-          time: "19:30", timeNote: "12 月 31 日 19:30 开播",
-          place: "北京（全城取景）",
-          platform: "北京卫视全网同步，北京时间 App",
-          hosts: "郑璐、李杰、李杨薇、常晓航、宗铭、悦悦",
-          guests: "周深、胡彦斌、梁博、杨坤、窦靖童、水木年华、许飞、刘宇、王凯、蒲熠星、喻言等",
-          status: "search", statusText: "页内播片段 + 官方完整版",
-          links: [
-            { label: "北京时间（北京广电官方）", sub: "m.btime.com · 首页有「精彩回放」入口", url: "https://m.btime.com/" }
-          ],
-          note: "核对时北京时间首页就能看到「精彩回放｜踏上新征程——2027北京卫视跨年超创之夜」；找不到时在站内或 App 里搜索节目名。",
-          keyword: "踏上新征程 2027北京卫视跨年超创之夜"
-        },
-        {
-          id: "sichuan", name: "四川卫视", color: "#1d9e75", dark: "#0f6650",
-          show: "2026—2027四川卫视「花开天下·国风跨年夜」",
-          theme: "主题「千年一脉，万里同风」，花开天下第十二年：国风音乐、汉服大秀、戏曲与非遗同台。",
-          time: "20:00", timeNote: "12 月 31 日 20:00 开演（19:30 特别直播）",
-          place: "成都高新体育中心",
-          platform: "四川卫视、四川观察 App 及新媒体矩阵同步",
-          hosts: "四川卫视主持团队",
-          guests: "龚琳娜、黄龄、银临、李常超、音频怪物、王敬轩、丁真珍珠、郑业成、祝绪丹、伯远、段奥娟、姚琛、赖美云等",
-          status: "search", statusText: "页内播官方预告 · 完整版独家四川观察",
-          links: [
-            { label: "四川广播电视台官网", sub: "sctv.com · 四川观察官方平台", url: "https://www.sctv.com/" }
-          ],
-          note: "没核到网页直达完整回放。在四川观察 App 里搜索节目名看回放和独家完整视频，官方矩阵账号也发了节目片段。",
-          keyword: "花开天下 国风跨年夜"
-        }
+        { name: "央视", color: "#c8102e", list: [
+          { kind: "bili", id: "BV1ap2sz4EBe", label: "孟子义《最炫民族风》" },
+          { kind: "yt", id: "Mi2RLlN-S6M", label: "易烊千玺《新年“新”愿》" },
+          { kind: "yt", id: "KtT82BTD6Fs", label: "周深《乡音万里》" }
+        ]},
+        { name: "湖南卫视", color: "#e86a10", list: [
+          { kind: "bili", id: "BV1YW24zeE4j", label: "檀健次《Drop》" },
+          { kind: "bili", id: "BV1Gx24zPEv5", label: "檀健次《游爱场》" },
+          { kind: "yt", id: "ocsrxthPA0s", label: "跨年超前篇" }
+        ]},
+        { name: "江苏卫视", color: "#1f6fd6", list: [
+          { kind: "bili", id: "BV1sC24zDE5m", label: "周深《Edge of the Knife》" },
+          { kind: "bili", id: "BV1ggmuz5E8j", label: "李宇春《燃烧》" }
+        ]},
+        { name: "浙江卫视", color: "#0e9bb5", list: [
+          { kind: "bili", id: "BV1mZ2tzFEay", label: "白鹿范丞丞宋雨琦李昀锐《R&B All Night》" },
+          { kind: "bili", id: "BV1UZ2tzFEjA", label: "张韶涵《欧若拉》" },
+          { kind: "bili", id: "BV1UZ2tzFEWe", label: "跑男团《夜空中最亮的星》" },
+          { kind: "yt", id: "tQquV3VUiZ4", label: "名场面合集" }
+        ]},
+        { name: "B站", color: "#e7548c", list: [
+          { kind: "bili", id: "BV16pUozeEg2", label: "第一篇章：日落" },
+          { kind: "bili", id: "BV1JpUozeEW2", label: "第二篇章：月升" },
+          { kind: "bili", id: "BV1JpUozeE7S", label: "第三篇章：星繁" }
+        ]},
+        { name: "东方卫视", color: "#7a3fd1", list: [
+          { kind: "yt", id: "HmAhrcSe6Js", label: "梦圆东方跨年盛典" }
+        ]},
+        { name: "北京卫视", color: "#c93a2e", list: [
+          { kind: "bili", id: "BV1rg24zVEz4", label: "周深《Enough》" },
+          { kind: "bili", id: "BV1g52tz8EgB", label: "周深《生如歌》" },
+          { kind: "yt", id: "JQ_NsjAxuiM", label: "踏上新征程" }
+        ]},
+        { name: "四川卫视", color: "#1d9e75", list: [
+          { kind: "bili", id: "BV1e2m3z4E43", label: "花开天下·国风跨年夜" }
+        ]}
       ];
-
-
-      var SOURCES = {
-        cctv: {
-          note: "央视完整版在央视网和YouTube官方频道都不开放嵌入，页内播官方舞台片段；完整上下集走下方央视网入口。",
-          list: [
-            { kind: "bili", id: "BV1ap2sz4EBe", label: "B站片段 · 孟子义《最炫民族风》", from: "B站「春晚」官方号" },
-            { kind: "yt", id: "Mi2RLlN-S6M", label: "YouTube片段 · 易烊千玺《新年“新”愿》", from: "YouTube CCTV中国中央电视台" },
-            { kind: "yt", id: "KtT82BTD6Fs", label: "YouTube片段 · 周深《乡音万里》", from: "YouTube CCTV中国中央电视台" }
-          ]
-        },
-        hunan: {
-          note: "芒果TV完整版和YouTube官方完整版都不开放嵌入，页内播湖南卫视官方舞台片段；完整正片走下方芒果TV专题页。",
-          list: [
-            { kind: "bili", id: "BV1YW24zeE4j", label: "B站片段 · 檀健次《Drop》", from: "B站「湖南卫视」官方号" },
-            { kind: "bili", id: "BV1Gx24zPEv5", label: "B站片段 · 檀健次《游爱场》", from: "B站「湖南卫视」官方号" },
-            { kind: "yt", id: "ocsrxthPA0s", label: "YouTube · 跨年超前篇", from: "YouTube 湖南卫视芒果TV官方频道" }
-          ]
-        },
-        jiangsu: {
-          note: "没核到官方可嵌入的完整版，页内播官方舞台片段；完整回放在ai荔枝及腾讯视频、爱奇艺、优酷搜索节目名。",
-          list: [
-            { kind: "bili", id: "BV1sC24zDE5m", label: "B站片段 · 周深《Edge of the Knife》", from: "B站「江苏卫视」官方号" },
-            { kind: "bili", id: "BV1ggmuz5E8j", label: "B站片段 · 李宇春零点大秀《燃烧》", from: "B站「李宇春疯狂工作室」" }
-          ]
-        },
-        zhejiang: {
-          note: "页内播浙江卫视官方舞台片段，YouTube官方频道还有名场面合集；完整回放在Z视介及腾讯视频、爱奇艺、优酷搜索节目名。",
-          list: [
-            { kind: "bili", id: "BV1mZ2tzFEay", label: "B站片段 · 白鹿范丞丞宋雨琦李昀锐《R&B All Night》", from: "B站「浙江卫视」官方号" },
-            { kind: "bili", id: "BV1UZ2tzFEjA", label: "B站片段 · 张韶涵《欧若拉》", from: "B站「浙江卫视」官方号" },
-            { kind: "bili", id: "BV1UZ2tzFEWe", label: "B站片段 · 跑男团《夜空中最亮的星》", from: "B站「浙江卫视」官方号" },
-            { kind: "yt", id: "tQquV3VUiZ4", label: "YouTube · 名场面合集", from: "YouTube 中国浙江卫视官方频道" }
-          ]
-        },
-        bilibili: {
-          note: "哔哩哔哩晚会官方号放出了完整三篇章，页内直接看全程；也可以切舞台纯享合集一次看过瘾。",
-          list: [
-            { kind: "bili", id: "BV16pUozeEg2", label: "完整版 · 第一篇章：日落（94分钟）", from: "B站「哔哩哔哩晚会」官方号" },
-            { kind: "bili", id: "BV1JpUozeEW2", label: "完整版 · 第二篇章：月升（87分钟）", from: "B站「哔哩哔哩晚会」官方号" },
-            { kind: "bili", id: "BV1JpUozeE7S", label: "完整版 · 第三篇章：星繁（104分钟）", from: "B站「哔哩哔哩晚会」官方号" },
-            { kind: "bili", id: "BV19g1ZzDEZ5", label: "舞台纯享合集（230分钟）", from: "B站「哔哩哔哩晚会」官方号" }
-          ]
-        },
-        dongfang: {
-          note: "SMG东方卫视官方YouTube完整版，约4小时，页内直接播；这个源需要能访问YouTube的网络，国内网络看不了时用下方优酷搜索词。",
-          list: [
-            { kind: "yt", id: "HmAhrcSe6Js", label: "完整版 · 梦圆东方跨年盛典（约4小时）", from: "YouTube 中国东方卫视官方频道" }
-          ]
-        },
-        beijing: {
-          note: "B站先播周深官方舞台片段，YouTube北京广播电视台官方频道有完整版（约4个半小时，需能访问YouTube的网络）。",
-          list: [
-            { kind: "bili", id: "BV1rg24zVEz4", label: "B站片段 · 周深《Enough》首唱", from: "B站「周深工作室」" },
-            { kind: "bili", id: "BV1g52tz8EgB", label: "B站片段 · 周深《生如歌》", from: "B站「周深工作室」" },
-            { kind: "yt", id: "JQ_NsjAxuiM", label: "YouTube完整版 · 踏上新征程（约4个半小时）", from: "YouTube 北京广播电视台官方频道" }
-          ]
-        },
-        sichuan: {
-          note: "这一台完整版独家上线四川观察App，官方没有开放可嵌入的完整版或舞台片段；页内播四川卫视官方预告片段，完整版去四川观察App搜节目名。",
-          list: [
-            { kind: "bili", id: "BV1e2m3z4E43", label: "B站片段 · 官方重播预告", from: "B站「四川卫视」官方号" }
-          ]
-        }
-      };
 
       var current = 0;
       var srcIdx = 0;
       var tabsEl = document.getElementById("tabs");
-      var panelEl = document.getElementById("panel");
-      var rowsEl = document.getElementById("rows");
-      var prevBtn = document.getElementById("prevBtn");
-      var nextBtn = document.getElementById("nextBtn");
+      var stageEl = document.getElementById("stage");
 
       function esc(s) {
         return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
       }
 
-      function renderTabs() {
-        tabsEl.innerHTML = CHANNELS.map(function (c, i) {
-          return '<button type="button" role="tab" class="tab" data-i="' + i + '"' +
-            ' aria-selected="' + (i === current) + '"' +
-            ' style="--ch:' + c.color + '">' +
-            '<span class="t-bar"></span>' +
-            '<span class="t-name">' + esc(c.name) + '</span>' +
-            '<span class="t-time">' + c.time + ' 开播</span></button>';
-        }).join("");
-      }
-
-      function embedUrl(src) {
+      function embedUrl(src, autoplay) {
         if (src.kind === "bili") {
           return "https://player.bilibili.com/player.html?bvid=" + src.id +
-            "&page=1&high_quality=1&danmaku=0&autoplay=0";
+            "&page=1&high_quality=1&danmaku=0&autoplay=" + (autoplay ? 1 : 0);
         }
-        return "https://www.youtube-nocookie.com/embed/" + src.id + "?rel=0";
+        return "https://www.youtube-nocookie.com/embed/" + src.id +
+          "?rel=0" + (autoplay ? "&autoplay=1" : "");
       }
 
-      function renderPanel() {
+      function render(autoplay) {
         var c = CHANNELS[current];
-        var pack = SOURCES[c.id];
-        if (srcIdx >= pack.list.length) srcIdx = 0;
-        var src = pack.list[srcIdx];
-        var chips = pack.list.map(function (it, i) {
+        tabsEl.innerHTML = CHANNELS.map(function (ch, i) {
+          return '<button type="button" role="tab" class="tab" data-i="' + i + '"' +
+            ' aria-selected="' + (i === current) + '"' +
+            ' style="--ch:' + ch.color + '">' +
+            '<span>' + esc(ch.name) + '</span><span class="t-bar"></span></button>';
+        }).join("");
+
+        var src = c.list[srcIdx];
+        var chips = c.list.length > 1 ? c.list.map(function (it, i) {
           return '<button type="button" class="src-chip" data-src="' + i + '"' +
             ' aria-pressed="' + (i === srcIdx) + '">' + esc(it.label) + '</button>';
-        }).join("");
-        var links = c.links.map(function (l) {
-          return '<a class="watch-btn' + (l.secondary ? " secondary" : "") + '" href="' + l.url +
-            '" target="_blank" rel="noopener noreferrer">' +
-            '<span>' + esc(l.label) + '<small>' + esc(l.sub) + '</small></span>' +
-            '<span class="go" aria-hidden="true">↗</span></a>';
-        }).join("");
-        var copyRow = c.keyword
-          ? '<div class="copy-row"><span class="keyword">搜索词：' + esc(c.keyword) + '</span>' +
-            '<button type="button" class="copy-btn" id="copyBtn">复制搜索词</button></div>'
-          : "";
-        panelEl.style.setProperty("--ch", c.color);
-        panelEl.style.setProperty("--ch-dark", c.dark);
-        panelEl.innerHTML =
-          '<div class="banner">' +
-            '<div class="ch-name">' + esc(c.name) + '</div>' +
-            '<h2>' + esc(c.show) + '</h2>' +
-            '<p class="theme">' + esc(c.theme) + '</p>' +
-            '<span class="badge ' + c.status + '">' + esc(c.statusText) + '</span>' +
-          '</div>' +
-          '<div class="player-sec">' +
-            '<div class="src-chips" role="group" aria-label="选择播放源">' + chips + '</div>' +
-            '<div class="player-frame"><iframe src="' + embedUrl(src) + '"' +
-              ' title="' + esc(c.name + " · " + src.label) + '"' +
-              ' allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"' +
-              ' allowfullscreen scrolling="no" frameborder="0"></iframe></div>' +
-            '<p class="play-note">正在播：' + esc(src.label) + '（' + esc(src.from) + '）。' + esc(pack.note) + '</p>' +
-          '</div>' +
-          '<div class="body-grid">' +
-            '<dl class="meta">' +
-              '<div><dt>播出时间</dt><dd><span class="big-time">' + c.time + '</span>　' + esc(c.timeNote) + '</dd></div>' +
-              '<div><dt>地点</dt><dd>' + esc(c.place) + '</dd></div>' +
-              '<div><dt>平台</dt><dd>' + esc(c.platform) + '</dd></div>' +
-              '<div><dt>主持</dt><dd>' + esc(c.hosts) + '</dd></div>' +
-              '<div><dt>嘉宾看点</dt><dd>' + esc(c.guests) + '</dd></div>' +
-            '</dl>' +
-            '<div class="watch">' +
-              '<h3>官方完整版入口（辅助）</h3>' +
-              '<div class="watch-btns">' + links + '</div>' +
-              '<p class="note">' + esc(c.note) + '</p>' + copyRow +
-            '</div>' +
-          '</div>';
+        }).join("") : "";
 
-        var copyBtn = document.getElementById("copyBtn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", function () {
-            function done() {
-              copyBtn.textContent = "已复制，去平台粘贴搜索";
-              copyBtn.classList.add("done");
-              setTimeout(function () {
-                copyBtn.textContent = "复制搜索词";
-                copyBtn.classList.remove("done");
-              }, 2600);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(c.keyword).then(done, function () { fallback(); });
-            } else { fallback(); }
-            function fallback() {
-              var ta = document.createElement("textarea");
-              ta.value = c.keyword;
-              ta.style.position = "fixed"; ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try { document.execCommand("copy"); done(); }
-              catch (e) { copyBtn.textContent = "长按上面的搜索词复制"; }
-              document.body.removeChild(ta);
-            }
-          });
-        }
+        stageEl.style.setProperty("--ch", c.color);
+        stageEl.innerHTML =
+          '<div class="player-frame"><iframe src="' + embedUrl(src, autoplay) + '"' +
+            ' title="' + esc(c.name + " · " + src.label) + '"' +
+            ' allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"' +
+            ' allowfullscreen scrolling="no" frameborder="0"></iframe></div>' +
+          '<div class="src-chips" role="group" aria-label="选择片段">' + chips + '</div>';
       }
 
-      function renderRows() {
-        var order = CHANNELS.map(function (c, i) { return i; })
-          .sort(function (a, b) { return CHANNELS[a].time < CHANNELS[b].time ? -1 : 1; });
-        rowsEl.innerHTML = order.map(function (i) {
-          var c = CHANNELS[i];
-          return '<button type="button" class="row-btn" data-i="' + i + '"' +
-            ' aria-current="' + (i === current) + '" style="--ch:' + c.color + '">' +
-            '<span class="stripe"></span>' +
-            '<span class="r-main"><span class="r-title">' + esc(c.name) + ' · ' + esc(c.show) + '</span>' +
-            '<span class="r-sub">' + esc(c.platform) + '</span></span>' +
-            '<span><span class="r-time">' + c.time + '</span>' +
-            '<span class="r-status ' + c.status + '">' + esc(c.statusText) + '</span></span>' +
-            '</button>';
-        }).join("");
-      }
-
-      function renderPager() {
-        var prev = CHANNELS[(current + CHANNELS.length - 1) % CHANNELS.length];
-        var next = CHANNELS[(current + 1) % CHANNELS.length];
-        prevBtn.innerHTML = "‹ 上一台<small>" + esc(prev.name) + "</small>";
-        nextBtn.innerHTML = "下一台 ›<small>" + esc(next.name) + "</small>";
-      }
-
-      function select(i, scroll) {
+      function select(i) {
         current = (i + CHANNELS.length) % CHANNELS.length;
         srcIdx = 0;
-        renderTabs();
-        renderPanel();
-        renderRows();
-        renderPager();
-        if (scroll) {
-          var y = panelEl.getBoundingClientRect().top + window.pageYOffset - 96;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
+        render(true);
       }
 
-      panelEl.addEventListener("click", function (e) {
-        var chip = e.target.closest(".src-chip");
-        if (chip) { srcIdx = parseInt(chip.getAttribute("data-src"), 10); renderPanel(); }
-      });
       tabsEl.addEventListener("click", function (e) {
         var btn = e.target.closest(".tab");
-        if (btn) select(parseInt(btn.getAttribute("data-i"), 10), false);
+        if (btn) select(parseInt(btn.getAttribute("data-i"), 10));
       });
-      rowsEl.addEventListener("click", function (e) {
-        var btn = e.target.closest(".row-btn");
-        if (btn) select(parseInt(btn.getAttribute("data-i"), 10), true);
+      stageEl.addEventListener("click", function (e) {
+        var chip = e.target.closest(".src-chip");
+        if (chip) { srcIdx = parseInt(chip.getAttribute("data-src"), 10); render(true); }
       });
-      prevBtn.addEventListener("click", function () { select(current - 1, false); });
-      nextBtn.addEventListener("click", function () { select(current + 1, false); });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowLeft") select(current - 1, false);
-        if (e.key === "ArrowRight") select(current + 1, false);
+        if (e.key === "ArrowLeft") select(current - 1);
+        if (e.key === "ArrowRight") select(current + 1);
       });
 
-      select(0, false);
+      render(false);
     </script>
   </body>
 </html>
